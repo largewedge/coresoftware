@@ -19,6 +19,7 @@ libepd_io_la_LIBADD = \
 
 libepd_la_LIBADD = \
   libepd_io.la \
+  -lcalo_io \
   -lcdbobjects \
   -lffamodules \
   -lfun4all \
@@ -29,7 +30,8 @@ pkginclude_HEADERS = \
   EpdGeom.h \
   EpdGeomV1.h \
   EpdGeomV2.h \
-  EpdReco.h
+  EpdReco.h \
+  sEPDTowerBuilder.h
 
 ROOTDICTS = \
   EpdGeom_Dict.cc \
@@ -49,7 +51,8 @@ libepd_io_la_SOURCES = \
 
 
 libepd_la_SOURCES = \
-  EpdReco.cc
+  EpdReco.cc \
+  sEPDTowerBuilder.cc
 
 # Rule for generating table CINT dictionaries.
 %_Dict.cc: %.h %LinkDef.h
